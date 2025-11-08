@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission to Mars Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Stack+Sans+Text:wght@200..700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* ===== GENERAL STYLES ===== */
+        body{
+            background: linear-gradient(180deg, #05002C, #f08d0c , #f05f0c );
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        header{
+            font-family: "Orbitron", sans-serif;
+            color: #FF9D0C;
+            font-size: 150%;
+            text-align: center;
+            padding: 12px 0;
+        }
+
+        footer {
+            font-family: "Orbitron", sans-serif;
+            color: #4a3526;
+            font-size: 150%;
+            text-align: center;
+            padding: 12px 0;
+        }
+
+        /* ===== GRID LAYOUT USING GRID-TEMPLATE-AREAS ===== */
+        .grid-container{
+            display: grid;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 25px auto;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 250px);
+
+            grid-template-areas:
+                "box1 box1 box2 box2"
+                "box1 box1 box3 box4"
+                "box5 box5 box6 box6";
+        }
+
+        /* Assign area names */
+        .box1{ grid-area: box1; }
+        .box2{ grid-area: box2; }
+        .box3{ grid-area: box3; }
+        .box4{ grid-area: box4; }
+        .box5{ grid-area: box5; }
+        .box6{ grid-area: box6; }
+
+        /* ===== BOX STYLES ===== */
+        .box{
+            border-radius: 16px;
+            border: 2px solid white;
+            padding: 14px;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .box:hover{
+            background-color: rgba(255,255,255,0.15);
+            transform: scale(1.05);
+        }
+
+        .title{
+            color: #FF9D0C;
+            font-family: "Orbitron", sans-serif;
+            font-size: 135%;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .title-dark{
+             color: #8f5110;
+             font-family: "Orbitron", sans-serif;
+             font-size: 135%;
+             text-align: center;
+             margin-bottom: 8px;
+        }
+
+        .content{
+            color: black;
+            font-family: "Stack Sans Text", sans-serif;
+            text-align: center;
+            font-size: 115%;
+        }
+
+        .iconImg{
+            width: 55px;
+            height: 55px;
+            display: block;
+            margin: 6px auto 12px auto;
+            filter: brightness(0) invert(1);
+        }
+
+        @media(max-width: 500px){
+            .grid-container{
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+                grid-template-areas:
+                    "box1 box1"
+                    "box2 box3"
+                    "box4 box5"
+                    "box6 box6";
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>Mission to Mars</header>
+
+    <main class="grid-container">
+
+        <article class="box box1">
+            <div class="title">Main Dashboard</div>
+            <img class="iconImg" src="https://www.svgrepo.com/show/461894/maps-location.svg" alt="Landing Icon">
+            <div class="content">Mission Status: GO!</div>
+            <div class="content">All Systems Operational</div>
+        </article>
+
+        <article class="box box2">
+            <div class="title">Rocket Telemetry</div>
+            <img class="iconImg" src="https://www.svgrepo.com/show/526166/rocket.svg" alt="Rocket Icon">
+            <p class="content">
+                Speed: 30,000 km/h <br>
+                Altitude: 365 km <br>
+                Fuel: 90% <br>
+                Oxygen: normal
+            </p>
+        </article>
+
+        <article class="box box3">
+            <div class="title">Crew Status</div>
+            <img class="iconImg" src="https://www.svgrepo.com/show/483912/person.svg" alt="Astronaut Icon">
+            <div class="content">5 Member<br>All Healthy</div>
+        </article>
+
+        <article class="box box4">
+            <div class="title">Countdown</div>
+            <img class="iconImg" src="https://www.svgrepo.com/show/532121/clock-ten.svg" alt="Timer Icon">
+            <div class="content">T − 00:50:45</div>
+        </article>
+
+        <article class="box box5">
+            <div class="title-dark">Mars Rover Location</div>
+            <img class="iconImg" src="https://www.svgrepo.com/show/390326/mars-rover.svg" alt="Rover Icon">
+            <div class="content">Coordinates:<br>20.5° S, 190.6° E</div>
+        </article>
+
+        <article class="box box6">
+            <div class="title-dark">Mars Weather</div>
+            <img class="iconImg" src="https://www.svgrepo.com/show/532074/temperature-full.svg" alt="Temperature Icon">
+            <div class="content">-65°C</div>
+        </article>
+
+    </main>
+
+    <footer>GMAT On Mars!</footer>
+
+</body>
+</html>
