@@ -34,3 +34,4 @@ int main (){
     }
 }
 //https://stackoverflow.com/questions/8222127/changing-integer-to-binary-string-of-digits
+//https://www.geeksforgeeks.org/cpp/cpp-bitset-and-its-application/
